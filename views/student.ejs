@@ -1,0 +1,32 @@
+<%- include("partials/header") %>
+
+<main class="student-page">
+
+    <section class="student-card">
+
+        <h1><%= student.name %></h1>
+        <p class="student-id">ID: <%= student.certificateId %></p>
+
+        <div class="student-details">
+
+            <div><strong>Course:</strong> <%= student.course %></div>
+            <div><strong>Admission Date:</strong> <%= student.admissionDate %></div>
+            <div><strong>Completion Date:</strong> <%= student.completionDate %></div>
+            <div><strong>Attendance:</strong> <%= student.attendance %></div>
+            <div><strong>Exam Score:</strong> <%= student.examScore %></div>
+            <div><strong>Grade:</strong> <%= student.grade %></div>
+
+        </div>
+
+        <!-- DOWNLOAD BUTTON -->
+        <a href="/certificates/<%= student.certificateFile %>" 
+           class="btn-primary download-btn" 
+           download>
+            Download Certificate
+        </a>
+
+    </section>
+
+</main>
+
+<%- include("partials/footer") %>

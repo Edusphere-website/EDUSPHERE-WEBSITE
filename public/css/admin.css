@@ -1,0 +1,95 @@
+/* RESET */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #020617;
+    color: white;
+}
+
+/* LAYOUT */
+.admin-container {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(12px);
+    padding: 20px;
+    border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo {
+    margin-bottom: 30px;
+}
+
+/* NAV */
+.sidebar nav a {
+    display: block;
+    padding: 10px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: #94a3b8;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover {
+    background: rgba(99,102,241,0.2);
+    color: white;
+}
+
+/* MAIN */
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+
+/* HEADER */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* SEARCH */
+.search-box input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* TABLE */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.table th,
+.table td {
+    padding: 12px;
+    text-align: left;
+}
+
+.table tr {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ACTION BUTTONS */
+.btn {
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.btn-edit {
+    background: rgba(59,130,246,0.2);
+}
+
+.btn-delete {
+    background: rgba(239,68,68,0.2);
+}

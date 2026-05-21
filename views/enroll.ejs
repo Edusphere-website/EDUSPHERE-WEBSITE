@@ -1,0 +1,80 @@
+<%- include("partials/header") %>
+
+    <main class="enroll-page">
+
+
+
+        <!-- HERO -->
+        <section class="enroll-hero">
+            <h1>Enroll Now</h1>
+            <p>Start your journey towards a successful career</p>
+        </section>
+
+        <!-- FORM SECTION -->
+        <section class="enroll-container">
+
+            <form action="/enroll" method="POST" class="enroll-form">
+
+                <h2>Student Registration</h2>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Course</label>
+                    <select name="course" required>
+                        <option value="">Choose a course</option>
+                        <option>Full Stack Development</option>
+                        <option>Graphic Designing</option>
+                        <option>Tally + Accounting</option>
+                        <option>Advanced Excel</option>
+                        <option>ADCA</option>
+                        <option>CCCA</option>
+                        <option>UI/UX Designing</option>
+                        <option>Python Programming</option>
+                        <option>Digital Marketing</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Message (Optional)</label>
+                    <textarea name="message" rows="4" placeholder="Any specific query..."></textarea>
+                </div>
+                <!-- ✅ SUCCESS MESSAGE HERE -->
+                <% if (typeof whatsappLink !=='undefined' ) { %>
+                    <div class="success-message">
+                        ✔ Enrollment Submitted! Redirecting to WhatsApp...
+                    </div>
+                    <% } %>
+
+                        <!-- SUBMIT BUTTON -->
+                        <button type="submit" class="btn-primary full">
+                            Submit Enrollment
+                        </button>
+            </form>
+
+        </section>
+
+        <% if (typeof whatsappLink !=='undefined' ) { %>
+            <script>
+                setTimeout(() => {
+                    window.open("<%= whatsappLink %>", "_blank");
+                }, 1500); // delay for UX
+            </script>
+            <% } %>
+
+    </main>
+
+    <%- include("partials/footer") %>

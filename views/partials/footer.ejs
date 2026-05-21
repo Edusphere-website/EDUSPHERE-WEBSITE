@@ -1,0 +1,188 @@
+<footer class="footer-pro">
+
+    <div class="footer-container">
+
+        <!-- BRAND -->
+        <div class="footer-brand">
+            <h3 class="brand-logo">
+                <span class="brand-text">Edusphere</span>
+            </h3>
+            <p>
+                Empowering students with practical skills, real-world projects,
+                and career-focused training.
+            </p>
+        </div>
+
+
+
+        <!-- LINKS -->
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="/about">About</a>
+            <a href="/courses">Courses</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/refund">Refund Policy</a>
+            <a href="/terms">Terms & Conditions</a>
+            <a href="/verify">Verify Certificate</a>
+        </div>
+
+
+        <!-- CONTACT -->
+        <div class="footer-contact">
+            <h4>Contact</h4>
+            <p>PD Complex, Sai Road, Baddi, Himachal Pradesh</p>
+            <p>+91 8278760812,+91 8262945000</p>
+            <p>edusphere.sumo@gmail.com</p>
+        </div>
+
+    </div>
+
+    <div class="footer-socials">
+        <a href="#" class="social-icon" data-lucide="facebook">
+            <i class="fa-brands fa-square-facebook"></i>
+        </a>
+        <a href="#" class="social-icon" data-lucide="instagram">
+            <i class="fa-brands fa-square-instagram"></i>
+        </a>
+        <a href="#" class="social-icon" data-lucide="linkedin">
+            <i class="fa-brands fa-square-linkedin"></i>
+        </a>
+        <a href="#" class="social-icon" data-lucide="youtube">
+            <i class="fa-brands fa-square-youtube"></i>
+        </a>
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="footer-bottom">
+        <p>© 2026 Edusphere Institute. All rights reserved.</p>
+    </div>
+
+</footer>
+
+<script>
+    const taglines = document.querySelectorAll(".tagline");
+    let index = 0;
+
+    setInterval(() => {
+        taglines[index].classList.remove("active");
+        taglines[index].classList.add("exit");
+
+        index = (index + 1) % taglines.length;
+
+        taglines[index].classList.add("active");
+
+        setTimeout(() => {
+            taglines.forEach(t => t.classList.remove("exit"));
+        }, 800);
+
+    }, 3000);
+
+
+    // const observer = new IntersectionObserver((entries) => {
+    //     entries.forEach((entry, index) => {
+    //         if (entry.isIntersecting) {
+    //             setTimeout(() => {
+    //                 entry.target.classList.add("show");
+    //             }, index * 150); // stagger delay
+    //         }
+    //     });
+    // });
+
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add("show");
+                }, index * 150);
+            }
+        });
+    });
+
+    document.querySelectorAll(".hidden, .section h2").forEach(el => {
+        observer.observe(el);
+    });
+    const observer2 = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+            }
+        });
+    });
+
+    document.querySelectorAll(".fade-in").forEach(el => {
+        observer2.observe(el);
+    });
+
+    const hiddenElements = document.querySelectorAll(".hidden");
+    hiddenElements.forEach((el) => observer.observe(el));
+
+    const section = document.querySelector(".journey-apple");
+
+    window.addEventListener("scroll", () => {
+        const rect = section.getBoundingClientRect();
+        const offset = rect.top * 0.2; // control speed
+
+        section.style.setProperty('--parallax-offset', offset + 'px');
+
+        section.style.setProperty('--dummy', offset); // trigger repaint
+        section.style.querySelector?.('::before');
+
+        section.style.cssText += `--parallax-offset:${offset}px`;
+
+        section.style.setProperty("transform", "translateZ(0)");
+
+        section.style.setProperty("--offset", offset);
+
+        section.style.setProperty("--bgY", offset + "px");
+
+        section.style.setProperty("--bg-transform", `translateY(${offset}px)`);
+
+        section.style.setProperty("--bgMove", offset + "px");
+
+        section.style.setProperty("--parallax", offset + "px");
+
+        section.style.setProperty("--scrollY", offset + "px");
+    });
+
+    const bg = document.querySelector(".journey-bg");
+
+    window.addEventListener("scroll", () => {
+        const rect = bg.parentElement.getBoundingClientRect();
+        const offset = rect.top * 0.1; // slow movement
+
+        bg.style.transform = `translateY(${offset}px)`;
+    });
+
+    const navbar = document.querySelector(".navbar");
+
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+            navbar.style.background = "rgba(15, 23, 42, 0.9)";
+        } else {
+            navbar.style.background = "rgba(15, 23, 42, 0.6)";
+        }
+    });
+
+
+
+    lucide.createIcons();
+    const reveals = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
+
+    const observer3 = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+            }
+        });
+    });
+
+    reveals.forEach(el => observer3.observe(el));
+
+
+</script>
+
+
+</body>
+
+</html>

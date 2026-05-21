@@ -1,0 +1,85 @@
+<%- include("partials/header") %>
+
+    <main class="contact-page">
+
+        <!-- HERO -->
+        <section class="contact-hero">
+            <h1>Contact Us</h1>
+            <p>We’re here to help you start your journey</p>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-container">
+
+            <!-- LEFT INFO -->
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <p>
+                    Have questions about courses, admissions, or career guidance?
+                    Reach out to us and our team will assist you.
+                </p>
+
+                <div class="info-box">
+                    <h4>📍 Address</h4>
+                    <p>PD Complex, Near Radha Swami Satsang Bhawan, Sai Road, Baddi</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>📞 Phone</h4>
+                    <p>+91 82787 60812, 8262945000</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>📧 Email</h4>
+                    <p>edusphere.sumo@gmail.com</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>⏰ Working Hours</h4>
+                    <p>Monday - Friday: 7:00 AM - 7:00 PM</p>
+                </div>
+            </div>
+
+            <!-- RIGHT FORM -->
+            <div class="contact-form-box">
+
+                <form action="/contact" method="POST" class="contact-form">
+
+                    <h2>Send a Message</h2>
+
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Phone Number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea name="message" rows="5" placeholder="Your Message"></textarea>
+                    </div>
+
+                    <% if (typeof success !=='undefined' && success) { %>
+                        <div class="success-message">
+                            ✔ Message sent successfully!
+                        </div>
+                        <% } %>
+
+                            <button type="submit" class="btn-primary full">Send Message</button>
+
+                </form>
+                <a href="https://wa.me/918278760812?text=Hi%20Edusphere%2C%20I%20want%20to%20know%20about%20courses"
+                                class="whatsapp-btn" target="_blank">
+                                Chat on WhatsApp
+                            </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include("partials/footer") %>
